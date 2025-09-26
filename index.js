@@ -3,19 +3,28 @@ const { PrismaClient } = require('./generated/prisma');
 const prisma = new PrismaClient();
 
 async function main() {
-    const post = await prisma.post.update({
-        where: { id: 1 },
-        data: { published: true },
-    });
-    console.log(post);
+  let includePosts = false;
+  let user;
+
+  if (includePosts) {
+    user = {
+      email: 'frozen@prisma.io',
+      name: 'Frozen Prisma',
+      posts: {
+        create: {
+          title: 'Include this post!',
+        },
+      },
+    };
+  }
 }
 
 main()
-    .then(async () => {
-        await prisma.$disconnect()
-    })
-    .catch(async (e) => {
-        console.error(e)
-        await prisma.$disconnect()
-        process.exit(1)
-    })
+  .then(async () => {
+    await prisma.$disconnect();
+  })
+  .catch(async (e) => {
+    console.error(e);
+    await prisma.$disconnect();
+    process.exit(1);
+  });

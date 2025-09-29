@@ -1,22 +1,12 @@
 const { PrismaClient } = require('./generated/prisma');
+const { getUsersWithPosts } = require('@prisma/client/sql');
 
 const prisma = new PrismaClient();
 
 async function main() {
-  let includePosts = false;
-  let user;
+  const usersWithPosts = await prisma.$queryRawTyped(getUsersWithPosts());
 
-  if (includePosts) {
-    user = {
-      email: 'frozen@prisma.io',
-      name: 'Frozen Prisma',
-      posts: {
-        create: {
-          title: 'Include this post!',
-        },
-      },
-    };
-  }
+  console.log(usersWithPosts);
 }
 
 main()
